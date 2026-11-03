@@ -44070,7 +44070,7 @@ rm -rf /tmp/${APP_NAME,,}*
 # Install tuifeed Rust-based, command-line minimalist RSS news feed reader from package
 APP_NAME=tuifeed
 APP_GUI_NAME="Rust-based, command-line minimalist RSS news feed reader."
-APP_VERSION=0.3.2
+APP_VERSION=0.4.2
 APP_EXT=tar.gz
 FILE_NAME=${APP_NAME,,}-v${APP_VERSION}-$(dpkg-architecture --query DEB_BUILD_GNU_CPU)-unknown-linux-gnu
 curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://github.com/veeso/${APP_NAME,,}/releases/download/v${APP_VERSION}/${FILE_NAME}.${APP_EXT}
