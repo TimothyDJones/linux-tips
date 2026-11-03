@@ -51038,15 +51038,39 @@ sudo mv /tmp/${APP_NAME,,}.desktop /usr/share/applications/
 cd $HOME
 rm -rf /tmp/${APP_NAME,,}*
 
-# Install CoolEdit GUI programmer's text editor for Linux from Debian package
+# Install CoolEdit GUI programmer's text editor for Linux from package
 # https://github.com/paulsheer/cooledit
 APP_NAME=CoolEdit
 _APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr -d '[:blank:]')
-APP_VERSION=4.1.2-2
-APP_EXT=deb
-FILE_NAME=${APP_NAME,,}_${APP_VERSION}_$(dpkg-architecture --query DEB_BUILD_ARCH_CPU)
+APP_GUI_NAME="GUI programmer's text editor for Linux"
+APP_GUI_CATEGORIES="Programming;Development"
+APP_GUI_KEYWORDS="Editor;IDE;"
+APP_VERSION=5.0.7
+APP_EXT=tar.gz
+FILE_NAME=${APP_NAME,,}-${APP_VERSION}-linux-bin
 curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://www.ibiblio.org/pub/Linux/apps/editors/X/${APP_NAME,,}/${FILE_NAME}.${APP_EXT}
-sudo gdebi -n /tmp/${FILE_NAME}.${APP_EXT}
+curl -o /tmp/${APP_NAME,,}.gif -J -L https://raw.githubusercontent.com/paulsheer/cooledit/refs/heads/master/cooledit.gif
+cd /tmp
+mkdir -p /tmp/${FILE_NAME}
+tar -xf /tmp/${FILE_NAME}.${APP_EXT} -C /tmp/${FILE_NAME}
+sudo cp -a -R /tmp/${FILE_NAME}/opt/* /opt
+sudo cp /tmp/${APP_NAME,,}.gif /opt/${APP_NAME,,}
+sudo ln -s -f /opt/${APP_NAME,,}/bin/${APP_NAME,,} /usr/local/bin/${APP_NAME,,}
+cat > /tmp/${APP_NAME,,}.desktop << EOF
+[Desktop Entry]
+Name=${APP_NAME}
+Comment=${APP_GUI_NAME}
+GenericName=${APP_NAME}
+Path=/opt/${APP_NAME,,}
+Exec=/usr/local/bin/${APP_NAME,,}
+Icon=/opt/${APP_NAME,,}/${APP_NAME,,}.gif
+Type=Application
+StartupNotify=true
+Terminal=false
+Categories=${APP_GUI_CATEGORIES}
+Keywords=${APP_GUI_KEYWORDS}
+EOF
+sudo mv /tmp/${APP_NAME,,}.desktop /usr/share/applications/
 cd $HOME
 rm -rf /tmp/*${APP_NAME,,}*
 
