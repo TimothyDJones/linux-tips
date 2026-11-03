@@ -47045,7 +47045,7 @@ _APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr '-' '_' )
 APP_GUI_NAME="Cross-platform, QUCS circuit simulation tool with SPICE with Qt GUI."
 APP_GUI_CATEGORIES="Education;Engineering;"
 APP_GUI_KEYWORDS="Electronics;Simulation;"
-APP_VERSION=24.3.0
+APP_VERSION=26.1.1
 APP_EXT=AppImage
 sudo apt install -y libfuse2
 FILE_NAME=${APP_NAME}-${APP_VERSION}-linux-$(dpkg-architecture --query DEB_BUILD_GNU_CPU)
