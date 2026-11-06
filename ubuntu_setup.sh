@@ -51446,7 +51446,7 @@ _APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr -d '[:blank:]')
 APP_GUI_NAME="Python-based Pomodoro desktop timer tool."
 APP_GUI_CATEGORIES="Accessories;System;"
 APP_GUI_KEYWORDS="Pomodoro;Productivity;"
-APP_VERSION=1.0.2
+APP_VERSION=1.1.0
 APP_EXT=AppImage
 FILE_NAME=${APP_NAME,,}-${APP_VERSION}-ubuntu-24.04-pyinstaller
 curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://github.com/${APP_NAME,,}-org/fk-desktop/releases/download/v${APP_VERSION}/${FILE_NAME}.${APP_EXT}
