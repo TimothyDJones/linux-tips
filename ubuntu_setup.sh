@@ -62518,3 +62518,41 @@ EOF
 sudo mv /tmp/${_APP_NAME}.desktop /usr/share/applications/
 cd $HOME
 rm -rf /tmp/${_APP_NAME}* /tmp/${APP_NAME}*
+
+# Install FFmate cross-platform, Golang-based GUI tool for building FFmpeg transcoding workflows with REST API from package
+# https://github.com/welovemedia/ffmate
+APP_NAME=FFmate
+_APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr '[:blank:]' '-')
+APP_GUI_NAME="Cross-platform, Golang-based GUI tool for building FFmpeg transcoding workflows with REST API."
+APP_GUI_CATEGORIES="Audio;Video;Multimedia;"
+APP_GUI_KEYWORDS="FFmpeg;Audio;Video;Multimedia;"
+APP_VERSION=2.1.1
+APP_EXT=tar.gz
+ICON_EXT=png
+FILE_NAME=${_APP_NAME}_Linux_$(dpkg-architecture --query DEB_BUILD_GNU_CPU)
+sudo apt install -y ffmpeg
+curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://downloads.sourceforge.net/${_APP_NAME}.mirror/${FILE_NAME}.${APP_EXT}
+curl -o /tmp/${_APP_NAME}.${ICON_EXT} -J -L https://a.fsdn.com/allura/mirror/${_APP_NAME}/icon?4d7c7dba32cf36551307139fbf9527cae42cf73cca612112ea5d25244532d704
+cd /tmp
+mkdir -p /tmp/${FILE_NAME}
+tar -xf /tmp/${FILE_NAME}.${APP_EXT} -C /tmp/${FILE_NAME}
+sudo cp -a /tmp/${FILE_NAME}/${_APP_NAME} /usr/local/bin/${_APP_NAME}
+sudo chmod a+x /usr/local/bin/${_APP_NAME}
+sudo mkdir -p /usr/local/share/icons && sudo cp /tmp/${_APP_NAME}.${ICON_EXT} /usr/local/share/icons/${_APP_NAME}.${ICON_EXT}
+cat > /tmp/${_APP_NAME}.desktop << EOF
+[Desktop Entry]
+Name=${APP_NAME}
+Comment=${APP_GUI_NAME}
+GenericName=${APP_NAME}
+Path=/usr/local/bin
+Exec=/usr/local/bin/${_APP_NAME} server
+Icon=/usr/local/share/icons/${_APP_NAME}.${ICON_EXT}
+Type=Application
+StartupNotify=true
+Terminal=false
+Categories=${APP_GUI_CATEGORIES}
+Keywords=${APP_GUI_KEYWORDS}
+EOF
+sudo mv /tmp/${_APP_NAME}.desktop /usr/share/applications/
+cd $HOME
+rm -rf /tmp/${_APP_NAME}* /tmp/${APP_NAME}*
