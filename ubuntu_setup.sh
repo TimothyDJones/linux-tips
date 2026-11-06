@@ -61935,13 +61935,13 @@ sudo mv /tmp/${_APP_NAME}.desktop /usr/share/applications/
 cd $HOME
 rm -rf /tmp/${_APP_NAME}* /tmp/${APP_NAME}*
 
-# Install Ghost Downloader cross-platform, Python/Qt-based download manager and accelerator with support for  HTTP, FTP, BitTorrent and more from AppImage
+# Install Ghost Downloader cross-platform, Python/Qt-based download manager and accelerator with support for HTTP, FTP, BitTorrent and more from AppImage
 APP_NAME="Ghost Downloader"
 _APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr '[:blank:]' '-')
-APP_GUI_NAME="Cross-platform, Python/Qt-based download manager and accelerator with support for  HTTP, FTP, BitTorrent and more."
+APP_GUI_NAME="Cross-platform, Python/Qt-based download manager and accelerator with support for HTTP, FTP, BitTorrent and more."
 APP_GUI_CATEGORIES="Internet;"
 APP_GUI_KEYWORDS="Download;"
-APP_VERSION=4.4.6
+APP_VERSION=4.4.7
 APP_EXT=AppImage
 ICON_EXT=png
 FILE_NAME=${_APP_NAME}-v${APP_VERSION}-Linux-$(dpkg-architecture --query DEB_BUILD_GNU_CPU)
