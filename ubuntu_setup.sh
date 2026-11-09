@@ -48796,7 +48796,7 @@ rm -rf /tmp/${APP_NAME,,}*
 # https://www.han.de/~werner/ytree.html
 APP_NAME=YTree
 APP_GUI_NAME="Terminal file manager for browsing file system and archives."
-APP_VERSION=2.10
+APP_VERSION=2.14
 APP_EXT=tar.gz
 FILE_NAME=${APP_NAME,,}-${APP_VERSION}
 sudo apt install -yy build-essential libreadline-dev libncursesw5-dev
