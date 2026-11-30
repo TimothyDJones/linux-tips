@@ -61578,7 +61578,7 @@ rm -rf /tmp/${APP_NAME,,}* /tmp/${FILE_NAME}*
 # Install hashcat cross-platform, high-performance password recovery tool from package
 APP_NAME=hashcat
 _APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr '[:blank:]' '-')
-APP_VERSION=8.0.0
+APP_VERSION=8.1.0
 APP_EXT=7z
 FILE_NAME=${APP_NAME,,}-${APP_VERSION}
 curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://github.com/${APP_NAME,,}/${APP_NAME,,}/releases/download/v${APP_VERSION}/${FILE_NAME}.${APP_EXT}
