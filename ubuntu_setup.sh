@@ -17270,7 +17270,7 @@ sudo rm -rf /tmp/${APP_NAME,,}*
 # Install TkRev cross-platform Tcl/Tk client for CVS, RCS, SVN, and Git from package
 APP_NAME=TkRev
 APP_GUI_NAME="Cross-platform Tcl/Tk client for CVS, RCS, SVN, and Git."
-APP_VERSION=9.6.2
+APP_VERSION=9.6.3
 APP_EXT=tar.gz
 FILE_NAME=${APP_NAME,,}_${APP_VERSION}
 sudo apt-get install -y tcl8.6 tk8.6 tclx8.4 tcllib tklib tkdnd expect tcl-tls  # Install required packages
@@ -62899,6 +62899,7 @@ mkdir -p /tmp/${FILE_NAME}
 tar -xf /tmp/${FILE_NAME}.${APP_EXT} -C /tmp/${FILE_NAME}
 sudo mkdir -p /opt/${_APP_NAME}
 sudo cp -a -R /tmp/${FILE_NAME}/${APP_NAME}*/* /opt/${_APP_NAME}
+sudo chmod 777 /opt/${_APP_NAME}
 sudo ln -s -f /opt/${_APP_NAME}/${_APP_NAME}-ubuntu-$(dpkg-architecture --query DEB_BUILD_GNU_CPU) /usr/local/bin/${_APP_NAME}
 cat > /tmp/${_APP_NAME}.desktop << EOF
 [Desktop Entry]
