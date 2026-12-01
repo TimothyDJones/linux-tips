@@ -63307,3 +63307,37 @@ EOF
 sudo mv /tmp/${_APP_NAME}.desktop /usr/share/applications/
 cd $HOME
 rm -rf /tmp/${_APP_NAME}* /tmp/${APP_NAME}*
+
+# Install QCalcPro cross-platform, Free Pascal-based desktop rich-text, free form calculator from package
+APP_NAME=QCalcPro
+_APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr -d '[:blank:]')
+APP_GUI_NAME="Cross-platform, Free Pascal-based desktop rich-text, free form calculator."
+APP_GUI_CATEGORIES="Accessories;Math;Education;"
+APP_GUI_KEYWORDS="Calculator;"
+APP_VERSION=1.01
+APP_EXT=tar.gz
+ICON_EXT=png
+FILE_NAME=${APP_NAME}-linux-x64
+curl -o /tmp/${FILE_NAME}.zip -J -L https://downloads.sourceforge.net/${_APP_NAME}/${FILE_NAME}.zip
+cd /tmp
+unzip /tmp/${FILE_NAME}.zip
+tar -xf /tmp/${FILE_NAME}.${APP_EXT}
+sudo cp -a /tmp/${APP_NAME} /usr/local/bin
+sudo ln -s -f /usr/local/bin/${APP_NAME} /usr/local/bin/${_APP_NAME}
+cat > /tmp/${_APP_NAME}.desktop << EOF
+[Desktop Entry]
+Name=${APP_NAME}
+Comment=${APP_GUI_NAME}
+GenericName=${APP_NAME}
+Path=/usr/local/bin
+Exec=/usr/local/bin/${_APP_NAME}
+# Icon=/usr/local/share/icons/${_APP_NAME}.${ICON_EXT}
+Type=Application
+StartupNotify=true
+Terminal=false
+Categories=${APP_GUI_CATEGORIES}
+Keywords=${APP_GUI_KEYWORDS}
+EOF
+sudo mv /tmp/${_APP_NAME}.desktop /usr/share/applications/
+cd $HOME
+rm -rf /tmp/${_APP_NAME}* /tmp/${APP_NAME}*
