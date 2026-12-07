@@ -2474,7 +2474,7 @@ _APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr -d '[:blank:]')
 APP_GUI_NAME="Cross-platform markdown notepad with Nextcloud/ownCloud integration."
 APP_GUI_CATEGORIES="Accessories;Office;"
 APP_GUI_KEYWORDS="Notepad;"
-APP_VERSION=26.12.1
+APP_VERSION=26.12.4
 APP_EXT=AppImage
 FILE_NAME=${APP_NAME}-$(dpkg-architecture --query DEB_BUILD_GNU_CPU)
 sudo apt install -y fuse
@@ -11450,7 +11450,7 @@ sudo apt-get update && sudo apt-get install -y enpass
 # Install Waterfox cross-platform web browser based on Firefox from package
 APP_NAME=Waterfox
 APP_GUI_NAME="Cross-platform web browser based on Firefox."
-APP_VERSION=6.7.9
+APP_VERSION=6.7.10
 APP_EXT=tar.bz2
 FILE_NAME=${APP_NAME,,}-${APP_VERSION}
 curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://cdn.waterfox.com/${APP_NAME,,}/releases/${APP_VERSION}/Linux_x86_64/${FILE_NAME}.${APP_EXT}
