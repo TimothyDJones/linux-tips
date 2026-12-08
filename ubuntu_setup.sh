@@ -64243,3 +64243,33 @@ sudo cp -a /tmp/${FILE_NAME}/${APP_NAME,,} /usr/local/bin
 sudo cp -a /tmp/${FILE_NAME}/completions/bash/${APP_NAME,,}.bash /etc/bash_completions.d
 cd $HOME
 rm -rf /tmp/${APP_NAME,,}* /tmp/${FILE_NAME}*
+
+# Install Wombat cross-platform, open-source Rust/GTK4-based scientific calculator that uses Numbat from Flatpak package
+# https://github.com/archisman-panigrahi/wombat
+APP_NAME=Wombat
+APP_GUI_NAME="Cross-platform, open-source Rust/GTK4-based scientific calculator that uses Numbat."
+APP_GUI_CATEGORIES="Engineering;Math;Office;Education"
+APP_GUI_KEYWORDS="Calculator;"
+FLATPAK_DOMAIN=io.github.archisman_panigrahi
+sudo apt-get install -y flatpak
+sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+sudo flatpak install -y ${FLATPAK_DOMAIN}.${APP_NAME,,}
+curl -o /tmp/${APP_NAME,,}.png -J -L https://raw.githubusercontent.com/archisman-panigrahi/${APP_NAME,,}/6aa24028783d63dba3b0221d628e2ffa57c17d8c/data/${FLATPAK_DOMAIN}.${APP_NAME,,}.svg
+sudo mkdir -p /usr/local/share/icons && sudo cp /tmp/${APP_NAME,,}.png /usr/local/share/icons/${APP_NAME,,}.svg
+cat > /tmp/${APP_NAME,,}.desktop << EOF
+[Desktop Entry]
+Name=${APP_NAME}
+Comment=${APP_GUI_NAME}
+GenericName=${APP_NAME}
+Path=/usr/local/bin
+Exec=flatpak run ${FLATPAK_DOMAIN}.${APP_NAME,,}
+Icon=/usr/local/share/icons/${APP_NAME,,}.svg
+Type=Application
+StartupNotify=true
+Terminal=false
+Categories=${APP_GUI_CATEGORIES}
+Keywords=${APP_GUI_KEYWORDS}
+EOF
+sudo mv /tmp/${APP_NAME,,}.desktop /usr/share/applications/
+cd $HOME
+rm -rf /tmp/${APP_NAME,,}*
