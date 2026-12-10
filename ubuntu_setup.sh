@@ -43363,7 +43363,7 @@ sudo rm -rf /tmp/${APP_NAME,,}*
 APP_NAME=D2
 _APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr '[:blank:]' '-')
 APP_GUI_NAME="Cross-platform, Golang-based diagram scripting language that converts text into diagrams."
-APP_VERSION=0.6.0
+APP_VERSION=0.11.0
 APP_EXT=tar.gz
 FILE_NAME=${APP_NAME,,}-v${APP_VERSION}-linux-$(dpkg-architecture --query DEB_BUILD_ARCH_CPU)
 curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://downloads.sourceforge.net/${APP_NAME,,}-terrastruct.mirror/${FILE_NAME}.${APP_EXT}
