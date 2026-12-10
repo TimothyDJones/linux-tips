@@ -57569,11 +57569,11 @@ rm -rf /tmp/${APP_NAME}*
 # Install Tauon cross-platform, desktop music player with streaming support from AppImage
 APP_NAME=Tauon
 _APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr '[:blank:]' '-')
-APP_GUI_NAME="Cross-platform, self-hosted ChatGPT alternative."
-APP_GUI_CATEGORIES="Development;Programming;"
-APP_GUI_KEYWORDS="AI;LLM;ChatGPT;"
-APP_VERSION=12.1.0
-APP_VERSION_EXTRA=2026-10-09_1791551191
+APP_GUI_NAME="Cross-platform, desktop music player with streaming support."
+APP_GUI_CATEGORIES="Audio;Multimedia;"
+APP_GUI_KEYWORDS="Audio;Player;"
+APP_VERSION=14.0.0
+APP_VERSION_EXTRA=2026-12-02_1796197267
 APP_EXT=AppImage
 ICON_EXT=svg
 FILE_NAME=${APP_NAME}-${APP_VERSION}-anylinux-$(dpkg-architecture --query DEB_BUILD_GNU_CPU)
