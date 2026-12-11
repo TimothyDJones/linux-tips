@@ -55796,7 +55796,7 @@ rm -rf /tmp/*${APP_NAME,,}*
 # Install zlist Zig-based, cross-platform 'ls' alternative with extra features from package
 APP_NAME=zl
 _APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr -d '[:blank:]')
-APP_VERSION=0.0.18
+APP_VERSION=0.1.23
 APP_EXT=tar.gz
 FILE_NAME=${APP_NAME,,}-$(dpkg-architecture --query DEB_BUILD_GNU_CPU)-linux-gnu
 curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://github.com/here-Leslie-Lau/zlist/releases/download/v${APP_VERSION}/${FILE_NAME}.${APP_EXT}
