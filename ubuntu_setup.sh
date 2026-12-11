@@ -64638,3 +64638,37 @@ tar -xf /tmp/${FILE_NAME}.${APP_EXT}
 sudo cp -a /tmp/${_APP_NAME} /usr/local/bin
 cd $HOME
 rm -rf /tmp/${APP_NAME,,}* /tmp/${FILE_NAME}*
+
+# Install Beautiful Disk cross-platform, Rust-based disk space analyzer and cleaner from package
+APP_NAME="Beautiful Disk"
+_APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr '[:blank:]' '-')
+APP_GUI_NAME="Cross-platform, Rust-based disk space analyzer and cleaner."
+APP_GUI_CATEGORIES="System;"
+APP_GUI_KEYWORDS="Disk;Maintenance;"
+APP_VERSION=0.4.0
+APP_EXT=tar.gz
+ICON_EXT=png
+FILE_NAME=${_APP_NAME}-linux-$(dpkg-architecture --query DEB_BUILD_GNU_CPU)
+curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://github.com/vkpdeveloper/${_APP_NAME//-/}/releases/download/v${APP_VERSION}/${FILE_NAME}.${APP_EXT}
+cd /tmp
+tar -xf /tmp/${FILE_NAME}.${APP_EXT}
+sudo cp -a /tmp/${_APP_NAME//-/} /usr/local/bin
+sudo ln -s -f /usr/local/bin/${_APP_NAME//-/} /usr/local/bin/${_APP_NAME}
+sudo mkdir -p /usr/local/share/icons && sudo cp /tmp/icons/128.${ICON_EXT} /usr/local/share/icons/${_APP_NAME}.${ICON_EXT}
+cat > /tmp/${_APP_NAME}.desktop << EOF
+[Desktop Entry]
+Name=${APP_NAME}
+Comment=${APP_GUI_NAME}
+GenericName=${APP_NAME}
+Path=/usr/local/bin
+Exec=/usr/local/bin/${_APP_NAME}
+Icon=/usr/local/share/icons/${_APP_NAME}.${ICON_EXT}
+Type=Application
+StartupNotify=true
+Terminal=false
+Categories=${APP_GUI_CATEGORIES}
+Keywords=${APP_GUI_KEYWORDS}
+EOF
+sudo mv /tmp/${_APP_NAME}.desktop /usr/share/applications/
+cd $HOME
+rm -rf /tmp/${_APP_NAME}* /tmp/${APP_NAME}*
