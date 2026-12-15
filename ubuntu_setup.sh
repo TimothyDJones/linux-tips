@@ -61378,9 +61378,9 @@ rm -rf /tmp/${APP_NAME,,}* /tmp/${FILE_NAME}*
 # Install VeloxFetch cross-platform, Rust-Tauri-based lightweight desktop download manager from Debian package
 APP_NAME=VeloxFetch
 _APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr -d '[:blank:]' )
-APP_VERSION=1.0.0
+APP_VERSION=2.1.1
 APP_EXT=deb
-FILE_NAME=${APP_NAME}-linux_${APP_VERSION}_$(dpkg-architecture --query DEB_BUILD_ARCH_CPU)
+FILE_NAME=${APP_NAME}-${APP_VERSION}-Linux-Ubuntu-Debian
 curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://downloads.sourceforge.net/${_APP_NAME}-releases/${FILE_NAME}.${APP_EXT}
 sudo gdebi -n /tmp/${FILE_NAME}.${APP_EXT}
 cd $HOME
