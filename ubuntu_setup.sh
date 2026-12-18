@@ -14327,9 +14327,9 @@ rm -rf /tmp/*${APP_NAME,,}*
 # Install Gisto Github Gist code snippet management tool from Debian package
 APP_NAME=Gisto
 APP_GUI_NAME="Github Gist code snippet management tool."
-APP_VERSION=2.6.2
+APP_VERSION=2.20.10
 APP_EXT=deb
-FILE_NAME=${APP_NAME}-${APP_VERSION}-${ARCH_TYPE}
+FILE_NAME=${APP_NAME}_${APP_VERSION}_$(dpkg-architecture --query DEB_BUILD_ARCH_CPU)
 curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://github.com/${APP_NAME}/${APP_NAME}/releases/download/v${APP_VERSION}/${FILE_NAME}.${APP_EXT}
 sudo gdebi -n /tmp/${FILE_NAME}.${APP_EXT}
 cd $HOME
