@@ -63382,7 +63382,7 @@ rm -rf /tmp/${_APP_NAME}* /tmp/${APP_NAME}*
 # Install Single File CLI cross-platform, JavaScript-based command-line tool to save exact copy of web page with all resources as single HTML file from package
 APP_NAME="Single File CLI"
 _APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr '[:blank:]' '-')
-APP_VERSION=2.31.0
+APP_VERSION=2.37.0
 APP_EXT=N/A
 FILE_NAME=single-file-$(dpkg-architecture --query DEB_BUILD_GNU_CPU)-linux
 curl -o /tmp/${FILE_NAME} -J -L https://downloads.sourceforge.net/${_APP_NAME}.mirror/${FILE_NAME}
