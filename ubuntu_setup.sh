@@ -65224,7 +65224,7 @@ rm -rf /tmp/${_APP_NAME}* /tmp/${APP_NAME}*
 # Install Rune IDE cross-platform, Golang-based terminal IDE for manual and AI-assisted development with terminal multiplexing and workspaces from package
 APP_NAME=Rune
 _APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr '[:blank:]' '-')
-APP_VERSION=1.4.1
+APP_VERSION=1.4.4
 APP_EXT=tar.gz
 FILE_NAME=${_APP_NAME}-v${APP_VERSION}-linux-$(dpkg-architecture --query DEB_BUILD_ARCH_CPU)
 curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://downloads.sourceforge.net/${_APP_NAME}-ide.mirror/${FILE_NAME}.${APP_EXT}
