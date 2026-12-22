@@ -9460,20 +9460,6 @@ sudo chown -R www-data:www-data ${WWW_HOME}/${APP_NAME,,}
 sudo chmod -R 777 ${WWW_HOME}/${APP_NAME,,}/site
 xdg-open http://localhost/${APP_NAME,,}/index.php &
 
-# Install GoldenDict cross-platform Qt-based dictionary client from source
-APP_NAME=GoldenDict
-APP_GUI_NAME="Cross-platform Qt-based dictionary client."
-APP_VERSION=1.5.0-RC2
-APP_EXT=tar.gz
-sudo apt-get install -y git pkg-config build-essential qt5-qmake libvorbis-dev zlib1g-dev libhunspell-dev x11proto-record-dev qtdeclarative5-dev libqtwebkit-dev libxtst-dev liblzo2-dev libbz2-dev libao-dev libavutil-dev libavformat-dev libtiff5-dev libeb16-dev libqt5webkit5-dev libqt5svg5-dev libqt5x11extras5-dev qttools5-dev qttools5-dev-tools
-curl -o /tmp/${APP_NAME,,}.${APP_EXT} -J -L https://github.com/${APP_NAME,,}/${APP_NAME,,}/archive/${APP_VERSION}.${APP_EXT}
-cd /tmp
-dtrx -n /tmp/${APP_NAME,,}.${APP_EXT}
-cd /tmp/${APP_NAME,,}/${APP_NAME,,}-${APP_VERSION}
-qtchooser -run-tool=qmake -qt=5 ${APP_NAME,,}.pro && make && sudo make install
-cd $HOME
-rm -rf /tmp/${APP_NAME,,}
-
 # Install FreeMAN extensible, cross-platform, Electron-based file manager for power users from package
 APP_NAME=FreeMAN
 APP_GUI_NAME="Extensible, cross-platform, Electron-based file manager for power users."
@@ -65533,6 +65519,43 @@ FILE_NAME=${APP_NAME}_${APP_VERSION}_$(dpkg-architecture --query DEB_BUILD_ARCH_
 sudo apt install -y fuse libfuse2
 curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://downloads.sourceforge.net/${_APP_NAME}.mirror/${FILE_NAME}.${APP_EXT}
 curl -o /tmp/${_APP_NAME}.${ICON_EXT} -J -L https://raw.githubusercontent.com/macnev2013/${APP_NAME}/refs/heads/main/src-tauri/icons/128x128.png
+sudo cp /tmp/${FILE_NAME}.${APP_EXT} /usr/local/bin
+sudo chmod +x /usr/local/bin/${FILE_NAME}.${APP_EXT}
+sudo ln -s -f /usr/local/bin/${FILE_NAME}.${APP_EXT} /usr/local/bin/${_APP_NAME}
+sudo mkdir -p /usr/local/share/icons && sudo cp /tmp/${_APP_NAME}.${ICON_EXT} /usr/local/share/icons/${_APP_NAME}.${ICON_EXT}
+cat > /tmp/${_APP_NAME}.desktop << EOF
+[Desktop Entry]
+Name=${APP_NAME}
+Comment=${APP_GUI_NAME}
+GenericName=${APP_NAME}
+Path=/usr/local/bin
+Exec=/usr/local/bin/${_APP_NAME}
+Icon=/usr/local/share/icons/${_APP_NAME}.${ICON_EXT}
+Type=Application
+StartupNotify=true
+Terminal=false
+Categories=${APP_GUI_CATEGORIES}
+Keywords=${APP_GUI_KEYWORDS}
+EOF
+sudo mv /tmp/${_APP_NAME}.desktop /usr/share/applications/
+cd $HOME
+rm -rf /tmp/${_APP_NAME}* /tmp/${APP_NAME}*
+
+# Install GoldenDict-ng cross-platform, C++/Qt-based desktop dictionary tool with support for multiple formats from AppImage
+# https://github.com/xiaoyifang/goldendict-ng
+APP_NAME=GoldenDict-ng
+_APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr '[:blank:]' '-')
+APP_GUI_NAME="Cross-platform, C++/Qt-based desktop dictionary tool with support for multiple formats."
+APP_GUI_CATEGORIES="Office;Accessories;"
+APP_GUI_KEYWORDS="Dictionary;Reference;"
+APP_VERSION=26.11.1-1
+APP_VERSION_EXTRA=2026-12-07_1796675487
+APP_EXT=AppImage
+ICON_EXT=svg
+FILE_NAME=${APP_NAME}-${APP_VERSION}-anylinux-$(dpkg-architecture --query DEB_BUILD_GNU_CPU)
+sudo apt install -y fuse libfuse2
+curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://github.com/pkgforge-dev/${APP_NAME}-${APP_EXT}/releases/download/${APP_VERSION}%40${APP_VERSION_EXTRA}/${FILE_NAME}.${APP_EXT}
+curl -o /tmp/${_APP_NAME}.${ICON_EXT} -J -L https://raw.githubusercontent.com/xiaoyifang/${_APP_NAME}/2a704c8c95925cb22803275aa8f67f85b81e407c/icons/icon.${ICON_EXT}
 sudo cp /tmp/${FILE_NAME}.${APP_EXT} /usr/local/bin
 sudo chmod +x /usr/local/bin/${FILE_NAME}.${APP_EXT}
 sudo ln -s -f /usr/local/bin/${FILE_NAME}.${APP_EXT} /usr/local/bin/${_APP_NAME}
