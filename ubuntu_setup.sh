@@ -65699,3 +65699,16 @@ unzip /tmp/${FILE_NAME}.${APP_EXT} -d /tmp/${FILE_NAME}
 sudo cp -a /tmp/${FILE_NAME}/${_APP_NAME}-v${APP_VERSION}/${_APP_NAME} /usr/local/bin
 cd $HOME
 rm -rf /tmp/${_APP_NAME}* /tmp/${FILE_NAME}*
+
+# Install mdq cross-platform, Rust-based terminal tool for extracting elements from Markdown files, inspired by jq, from package
+APP_NAME=mdq
+_APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr '[:blank:]' '-')
+APP_VERSION=0.11.0
+APP_EXT=tar.gz
+FILE_NAME=${_APP_NAME}-linux-x64
+curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://downloads.sourceforge.net/${_APP_NAME}.mirror/${FILE_NAME}.${APP_EXT}
+cd /tmp
+tar -xf /tmp/${FILE_NAME}.${APP_EXT}
+sudo cp -a /tmp/${_APP_NAME} /usr/local/bin
+cd $HOME
+rm -rf /tmp/${_APP_NAME}* /tmp/${FILE_NAME}*
