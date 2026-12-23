@@ -56847,10 +56847,10 @@ APP_NAME=Toasty
 APP_GUI_NAME="Linux GTK+-based minimalist web browser based on Basilisk engine."
 APP_GUI_CATEGORIES="Internet;"
 APP_GUI_KEYWORDS="Browser;"
-APP_VERSION=20260928
+APP_VERSION=20261101
 APP_EXT=tar.xz
 ICON_EXT=png
-FILE_NAME=${APP_NAME,,}-${APP_VERSION}-gtk3-$(dpkg-architecture --query DEB_BUILD_GNU_CPU)
+FILE_NAME=${APP_NAME,,}-${APP_VERSION}-$(dpkg-architecture --query DEB_BUILD_GNU_CPU)
 curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://downloads.sourceforge.net/${APP_NAME,,}-browser/${FILE_NAME}.${APP_EXT}
 curl -o /tmp/${APP_NAME,,}.${ICON_EXT} -J -L https://a.fsdn.com/allura/p/${APP_NAME,,}-browser/icon?965d776c02be66b813361961407256d44564e104e9dd54ac460277cf79e1617e
 cd /tmp
