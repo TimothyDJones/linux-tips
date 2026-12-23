@@ -66011,3 +66011,39 @@ EOF
 sudo mv /tmp/${_APP_NAME}.desktop /usr/share/applications/
 cd $HOME
 rm -rf /tmp/${_APP_NAME}* /tmp/${APP_NAME}*
+
+# Install OpenTrace cross-platform, C#/.NET-based traceroute with individual hop details and display on world map from package
+# https://github.com/Archeb/opentrace
+APP_NAME=OpenTrace
+_APP_NAME=$(echo ${APP_NAME} | tr '[:upper:]' '[:lower:]' | tr '[:blank:]' '-')
+APP_GUI_NAME="Cross-platform, C#/.NET-based traceroute with individual hop details and display on world map."
+APP_GUI_CATEGORIES="Networking;Internet;System;"
+APP_GUI_KEYWORDS="Traceroute;TCP/IP;"
+APP_VERSION=1.5.2
+APP_EXT=tar.gz
+ICON_EXT=png
+FILE_NAME=linux-x64
+curl -o /tmp/${FILE_NAME}.${APP_EXT} -J -L https://downloads.sourceforge.net/${_APP_NAME}.mirror/${FILE_NAME}.${APP_EXT}
+cd /tmp
+mkdir -p /tmp/${_APP_NAME}
+tar -xf /tmp/${FILE_NAME}.${APP_EXT} -C /tmp/${_APP_NAME}
+sudo mkdir -p /opt/${_APP_NAME}
+sudo cp -a -R /tmp/${_APP_NAME}/* /opt/${_APP_NAME}
+sudo ln -s -f /opt/${_APP_NAME}/${APP_NAME} /usr/local/bin/${_APP_NAME}
+cat > /tmp/${_APP_NAME}.desktop << EOF
+[Desktop Entry]
+Name=${APP_NAME}
+Comment=${APP_GUI_NAME}
+GenericName=${APP_NAME}
+Path=/usr/local/bin
+Exec=/usr/local/bin/${_APP_NAME}
+Icon=/opt/${_APP_NAME}/icon.${ICON_EXT}
+Type=Application
+StartupNotify=true
+Terminal=false
+Categories=${APP_GUI_CATEGORIES}
+Keywords=${APP_GUI_KEYWORDS}
+EOF
+sudo mv /tmp/${_APP_NAME}.desktop /usr/share/applications/
+cd $HOME
+rm -rf /tmp/${_APP_NAME}* /tmp/${APP_NAME}*
